@@ -787,6 +787,17 @@ function giftMusicStop(){
   ctx.suspend();
  }
 }
+ function giftMusicToggle(){
+ const button=document.getElementById("giftMusicButton");
+
+ if(giftMusicOn){
+  giftMusicStop();
+  button.textContent="🎵 ӘУЕНДІ ҚОСУ";
+ }else{
+  giftMusicStart();
+  button.textContent="🎵 ӘУЕНДІ ӨШІРУ";
+ }
+}
 function giftWrongSound(){
  giftSound(330,0.18,"square");
  setTimeout(()=>giftSound(220,0.35,"square"),180);

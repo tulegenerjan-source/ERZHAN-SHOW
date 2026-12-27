@@ -645,6 +645,24 @@ function giftRender(){
   b.textContent=String.fromCharCode(65+i)+") "+(answer||"—");
   b.style.cssText="padding:20px;background:#18345f;color:white;border:2px solid #c49b43;border-radius:12px;font-size:20px;font-weight:bold;";
   b.id="giftAnswer"+i;
+  b.onclick=function(){
+ if(giftFinished)return;
+
+ if(i===giftQuestions[giftCurrent].c){
+  b.style.background="#16803c";
+  b.style.borderColor="#55ff88";
+  b.textContent="✓ "+String.fromCharCode(65+i)+") "+answer;
+  document.getElementById("giftMessage").textContent="🎉 ДҰРЫС ЖАУАП! ҚҰТТЫҚТАЙМЫЗ!";
+  document.getElementById("giftStatus").textContent="🏆 СЫЙЛЫҚ ЖЕҢІМПАЗҒА БҰЙЫРДЫ!";
+  giftFinished=true;
+  giftUsed.push(giftCurrent);
+ }else{
+  b.style.background="#a51d2d";
+  b.style.borderColor="#ff5b65";
+  b.textContent="✗ "+String.fromCharCode(65+i)+") "+answer;
+  giftWrong();
+ }
+};
   if(giftHidden.includes(i))b.style.display="none";
   area.appendChild(b);
  });

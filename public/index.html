@@ -8,78 +8,61 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- font-family:Arial,sans-serif;
- background:radial-gradient(ellipse at top,#193c59,#071522 70%);
- color:#fff;
- min-height:100vh;
+ margin:0;font-family:Arial,sans-serif;
+ background:radial-gradient(ellipse at top,#193c59,#071522 75%);
+ color:white;min-height:100vh
 }
-header{
- text-align:center;
- padding:38px 15px 25px;
- border-bottom:1px solid #b99348;
-}
-.logo{
- color:#f5d58b;
- font-size:clamp(34px,7vw,64px);
- font-weight:900;
- letter-spacing:4px;
- text-shadow:0 0 22px #c99b45;
-}
-.ornament{color:#d9ae5b;font-size:25px;margin:8px}
-.subtitle{color:#e6d6b5;font-size:17px}
-main{max-width:1150px;margin:auto;padding:25px 18px}
+header{text-align:center;padding:30px 12px;border-bottom:1px solid #b99348}
+.logo{color:#f5d58b;font-size:clamp(34px,7vw,60px);font-weight:900;letter-spacing:4px;text-shadow:0 0 22px #c99b45}
+.ornament{color:#d9ae5b;font-size:24px;margin:8px}
+.subtitle{color:#e6d6b5}
+main{max-width:1150px;margin:auto;padding:24px 16px}
 .welcome{text-align:center;margin:10px 0 30px}
-.welcome h2{color:#f5d58b;font-size:27px}
+.welcome h2{color:#f5d58b}
 .welcome p{color:#c9d6df;line-height:1.6}
-.games{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
- gap:17px;
-}
-.game{
- background:linear-gradient(145deg,#183b55,#10283d);
- border:1px solid #a98543;
- border-radius:17px;
- padding:23px 17px;
- text-align:center;
- min-height:190px;
- cursor:pointer;
- transition:.25s;
-}
-.game:hover{
- transform:translateY(-5px);
- box-shadow:0 8px 25px #0008;
- border-color:#ffe09a;
-}
-.emoji{font-size:43px}
-.game h3{color:#f5d58b;font-size:19px;margin:12px 0 8px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.game{background:linear-gradient(145deg,#183b55,#10283d);border:1px solid #a98543;border-radius:17px;padding:22px 15px;text-align:center;min-height:175px;cursor:pointer;transition:.25s}
+.game:hover{transform:translateY(-4px);box-shadow:0 8px 25px #0008}
+.emoji{font-size:42px}
+.game h3{color:#f5d58b}
 .game p{color:#c8d5df;font-size:14px;line-height:1.5}
-button{
- border:0;border-radius:30px;
- padding:13px 25px;
- background:linear-gradient(90deg,#b58a3e,#f1d18b);
- color:#182536;font-size:16px;
- font-weight:bold;cursor:pointer;
-}
-button:hover{filter:brightness(1.12)}
-#details{
- display:none;
- margin:25px auto;
- padding:25px;
- max-width:650px;
- text-align:center;
- border:1px solid #d5ad61;
- border-radius:18px;
- background:#102b41;
-}
+button{border:0;border-radius:30px;padding:13px 22px;background:linear-gradient(90deg,#b58a3e,#f1d18b);color:#182536;font-size:15px;font-weight:bold;cursor:pointer;margin:5px}
+button:hover{filter:brightness(1.15)}
+button:disabled{opacity:.4;cursor:not-allowed}
+#details{display:none;margin:25px auto;padding:22px;max-width:850px;text-align:center;border:1px solid #d5ad61;border-radius:18px;background:#102b41}
 #details h2{color:#f5d58b}
-footer{
- text-align:center;padding:25px 12px;
- color:#aebdca;font-size:13px;
- border-top:1px solid #725b36;
- margin-top:35px;
+#backButton{background:#344c65;color:white}
+#gameArea{display:none}
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px}
+.stat{background:#1b3652;border:1px solid #94713b;border-radius:12px;padding:12px 20px;min-width:120px}
+.stat strong{display:block;color:#f5d58b;font-size:27px}
+.stat span{font-size:12px;color:#d5dfeb}
+.drum{
+ max-width:650px;margin:22px auto;padding:25px 15px;
+ border:3px solid #d5ad61;border-radius:25px;
+ background:linear-gradient(145deg,#173c59,#071a2c);
+ box-shadow:0 0 30px #c99b4555;
 }
+.drumTitle{color:#f5d58b;font-size:19px;letter-spacing:2px}
+.drumWindow{
+ min-height:180px;display:flex;align-items:center;justify-content:center;
+ margin:20px 0;padding:22px;
+ border:2px solid #d6b45f;border-radius:18px;
+ background:linear-gradient(135deg,#253d5c,#102237);
+}
+.drumWindow.spinning{animation:glow .35s infinite alternate}
+@keyframes glow{from{box-shadow:0 0 5px #d5ad61}to{box-shadow:0 0 28px #f5d58b}}
+#taskText{font-size:clamp(21px,4vw,34px);font-weight:bold;line-height:1.4;color:#fff}
+#taskType{color:#f5d58b;font-weight:bold;margin-bottom:12px}
+.prize{color:#ffe18b!important;text-shadow:0 0 12px #d69d36}
+.controlTitle{color:#f5d58b;letter-spacing:2px;margin:20px 0 8px}
+.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:7px}
+.secondary{background:linear-gradient(90deg,#34516f,#55718e);color:white}
+.history{margin:25px auto;max-width:650px;text-align:left;background:#0b2033;border:1px solid #52677b;border-radius:14px;padding:15px}
+.history h3{color:#f5d58b;text-align:center}
+.history ol{padding-left:25px;color:#dbe5ef;line-height:1.8}
+footer{text-align:center;padding:25px;color:#aebdca;font-size:13px;border-top:1px solid #725b36;margin-top:35px}
+@media(max-width:600px){.drum{padding:15px 10px}.controls button{width:100%}}
 </style>
 </head>
 <body>
@@ -92,6 +75,7 @@ footer{
 </header>
 
 <main>
+<section id="home">
  <section class="welcome">
   <h2>Қош келдіңіздер!</h2>
   <p>Тойдың сәні — қызық ойын, шат күлкі, көтеріңкі көңіл!<br>
@@ -99,74 +83,60 @@ footer{
  </section>
 
  <section class="games">
-
-  <div class="game" onclick="choose(0)">
-   <div class="emoji">🎡</div>
-   <h3>Сәттілік дөңгелегі</h3>
-   <p>Дөңгелекті айналдыр! Сені қандай тапсырма күтіп тұр?</p>
-  </div>
-
-  <div class="game" onclick="choose(1)">
-   <div class="emoji">🧠</div>
-   <h3>Кім тапқыр?</h3>
-   <p>Мақал-мәтел, жұмбақ, салт-дәстүр сұрақтарына жауап бер!</p>
-  </div>
-
-  <div class="game" onclick="choose(2)">
-   <div class="emoji">🎵</div>
-   <h3>Әнді жалғастыр</h3>
-   <p>Қазақ әндерін танып, әннің жалғасын тап!</p>
-  </div>
-
-  <div class="game" onclick="choose(3)">
-   <div class="emoji">😂</div>
-   <h3>Қызықты тапсырмалар</h3>
-   <p>Күлкілі әрі көңілді тапсырмаларды орында!</p>
-  </div>
-
-  <div class="game" onclick="choose(4)">
-   <div class="emoji">🏆</div>
-   <h3>Үстелдер сайысы</h3>
-   <p>Әр үстел өз өнерін көрсетіп, жеңіс үшін жарыссын!</p>
-  </div>
-
-  <div class="game" onclick="choose(5)">
-   <div class="emoji">👀</div>
-   <h3>Кім екенін тап!</h3>
-   <p>Қазақтың танымал тұлғаларын суреті мен сипаттамасынан таны!</p>
-  </div>
-
-  <div class="game" onclick="choose(6)">
-   <div class="emoji">🎁</div>
-   <h3>Сыйлықты тап</h3>
-   <p>Жұмбақ белгілер арқылы жасырылған сыйлықты тап!</p>
-  </div>
-
-  <div class="game" onclick="choose(7)">
-   <div class="emoji">🏎️</div>
-   <h3>Әнмен жарыс</h3>
-   <p>Бір телефон — бір үстел! Әніңді қаттырақ айтып, көлігіңді мәреге жеткіз!</p>
-  </div>
-
+  <div class="game" onclick="choose(0)"><div class="emoji">🎡</div><h3>Сәттілік дөңгелегі</h3><p>Барабанды айналдыр! Сені қандай тапсырма күтіп тұр?</p></div>
+  <div class="game" onclick="choose(1)"><div class="emoji">🧠</div><h3>Кім тапқыр?</h3><p>Мақал-мәтел, жұмбақ, салт-дәстүр сұрақтары.</p></div>
+  <div class="game" onclick="choose(2)"><div class="emoji">🎵</div><h3>Әнді жалғастыр</h3><p>Қазақ әндерін танып, әннің жалғасын тап!</p></div>
+  <div class="game" onclick="choose(3)"><div class="emoji">😂</div><h3>Қызықты тапсырмалар</h3><p>Күлкілі әрі көңілді тапсырмалар.</p></div>
+  <div class="game" onclick="choose(4)"><div class="emoji">🏆</div><h3>Үстелдер сайысы</h3><p>Әр үстел өз өнерін көрсетсін!</p></div>
+  <div class="game" onclick="choose(5)"><div class="emoji">👀</div><h3>Кім екенін тап!</h3><p>Қазақтың танымал тұлғаларын таны!</p></div>
+  <div class="game" onclick="choose(6)"><div class="emoji">🎁</div><h3>Сыйлықты тап</h3><p>Жасырылған сыйлықты тап!</p></div>
+  <div class="game" onclick="choose(7)"><div class="emoji">🏎️</div><h3>Әнмен жарыс</h3><p>Бір телефон — бір үстел! Әніңді қаттырақ айт!</p></div>
  </section>
+</section>
 
- <section id="details">
-  <h2 id="gameTitle"></h2>
-  <p id="gameText"></p>
-  <p>Бұл ойынның жүргізуші режимі әзірленуде.</p>
-  <button onclick="closeDetails()">Жабу</button>
- </section>
+<section id="details">
+ <button id="backButton" onclick="goHome()">← Басты бет</button>
+ <h2 id="gameTitle"></h2>
+ <p id="gameText"></p>
 
+ <div id="gameArea">
+  <div class="stats">
+   <div class="stat"><strong id="remaining">30</strong><span>Қалған тапсырма</span></div>
+   <div class="stat"><strong id="completed">0</strong><span>Орындалған тапсырма</span></div>
+  </div>
+
+  <div class="drum">
+   <div class="drumTitle">✦ СӘТТІЛІК БАРАБАНЫ ✦</div>
+   <div class="drumWindow" id="drumWindow">
+    <div>
+     <div id="taskType">ДАЙЫНСЫЗ БА?</div>
+     <div id="taskText">Барабанды айналдырыңыз!</div>
+    </div>
+   </div>
+   <div class="controlTitle">DJ БАСҚАРУ ПАНЕЛІ</div>
+   <div class="controls">
+    <button id="spinButton" onclick="spin()">🎡 АЙНАЛДЫРУ</button>
+    <button id="doneButton" class="secondary" onclick="markDone()" disabled>✓ ОРЫНДАЛДЫ</button>
+    <button id="skipButton" class="secondary" onclick="skipTask()" disabled>↻ ҚАЙТА АЙНАЛДЫРУ</button>
+   </div>
+   <p style="color:#c5d3df;font-size:13px">DJ басқан батырмалар осы экранда көрініп тұрады.</p>
+  </div>
+
+  <div class="history">
+   <h3>📜 ОЙЫН ТАРИХЫ</h3>
+   <ol id="historyList"><li>Әзірге тапсырма таңдалған жоқ.</li></ol>
+  </div>
+  <button class="secondary" onclick="resetGame()">⟲ ОЙЫНДЫ ҚАЙТА БАСТАУ</button>
+ </div>
+ <button id="closeButton" onclick="goHome()">Жабу</button>
+</section>
 </main>
 
-<footer>
- ✦ ERZHAN SHOW © 2026 ✦
- <br><br>Қазақы тойдың қызығы — бірге!
-</footer>
+<footer>✦ ERZHAN SHOW © 2026 ✦<br><br>Қазақы тойдың қызығы — бірге!</footer>
 
 <script>
 const games=[
- ["🎡 Сәттілік дөңгелегі","Кездейсоқ тапсырмалар, тосын сыйлар мен қызықты сәттер!"],
+ ["🎡 Сәттілік дөңгелегі","Кездейсоқ тапсырмалар мен тосын сыйлар!"],
  ["🧠 Кім тапқыр?","Қазақтың мақал-мәтелдері, салт-дәстүрі мен тарихына қатысты сұрақтар."],
  ["🎵 Әнді жалғастыр","Қазақ әндерін танып, музыкалық біліміңді сына!"],
  ["😂 Қызықты тапсырмалар","Көңілді тапсырмаларды орындап, жұртты күлдір!"],
@@ -175,16 +145,158 @@ const games=[
  ["🎁 Сыйлықты тап","Жасырылған сыйлықтың кімге бұйыратынын біл!"],
  ["🏎️ Әнмен жарыс","Бір телефон арқылы үстелдер дауыспен жарысады."]
 ];
+
+const tasks=[
+ {t:"5 мақал-мәтел айтып беріңіз!",p:false},
+ {t:"Бір мақалдың басын айтамыз, сіз жалғастырыңыз!",p:false},
+ {t:"Қара жорғаның бір қимылын көрсетіңіз!",p:false},
+ {t:"Қазақтың бес ұлттық ойынын атаңыз!",p:false},
+ {t:"Бір шумақ терме немесе халық әнін орындаңыз!",p:false},
+ {t:"Ортаға шығып, құдаларға арнап бата беріңіз!",p:false},
+ {t:"Үш ұлттық тағамды атын атамай, қимылмен түсіндіріңіз!",p:false},
+ {t:"Музыкасыз 20 секунд қазақша би билеп беріңіз!",p:false},
+ {t:"Жаныңыздағы адаммен музыкасыз вальс билеңіз!",p:false},
+ {t:"Кір жуып жатқан адамның қимылымен би билеңіз!",p:false},
+ {t:"Қамыр илеп жатқан адамның қимылын көрсетіңіз!",p:false},
+ {t:"Бір қонақты ортаға шақырып, бірге би билеңіз!",p:false},
+ {t:"Белгілі қазақ әншісіне еліктеп ән айтып беріңіз!",p:false},
+ {t:"Бір қонаққа ерекше комплимент айтып, күлдіріңіз!",p:false},
+ {t:"Базардағы сатушы болып, өз тауарыңызды мақтаңыз!",p:false},
+ {t:"Атқа мініп келе жатқан шабандоздың қимылын көрсетіңіз!",p:false},
+ {t:"Бір қазақ әнін ыңылдап айтыңыз, зал әннің атын тапсын!",p:false},
+ {t:"Бір қонақпен бірге қазақ әнінің қайырмасын орындаңыз!",p:false},
+ {t:"Қазақтың бір әншісінің есімін атаңыз!",p:false},
+ {t:"Бір әнді бесік жырындай баяу айтып көріңіз!",p:false},
+ {t:"Жүргізуші айтқан сөзге әннің атауын тауып жауап беріңіз!",p:false},
+ {t:"Залдағы ең көңілді қонақты тауып, ортаға шақырыңыз!",p:false},
+ {t:"Бүгінгі кештің бір қонағына тосын сый табыстаңыз!",p:false},
+ {t:"Той иесіне ерекше әрі күлкілі тілек айтыңыз!",p:false},
+ {t:"15 секунд ішінде өзіңіз туралы үш қызықты мәлімет айтыңыз!",p:false},
+ {t:"Ешқандай тапсырма орындамай-ақ сыйлық ұтып алыңыз!",p:true},
+ {t:"Жүргізуші сізге тосын сый береді!",p:true},
+ {t:"Тағы бір рет дөңгелекті айналдырыңыз!",p:false},
+ {t:"Жаныңыздағы қонақпен бірге сыйлық ұтып алыңыз!",p:true},
+ {t:"Залдың көмегімен тапсырманы орындаңыз!",p:false}
+];
+
+let remainingTasks=[];
+let history=[];
+let currentTask=null;
+let busy=false;
+
 function choose(i){
+ document.getElementById("home").style.display="none";
+ document.getElementById("details").style.display="block";
  document.getElementById("gameTitle").textContent=games[i][0];
  document.getElementById("gameText").textContent=games[i][1];
- document.getElementById("details").style.display="block";
+ document.getElementById("gameArea").style.display=i===0?"block":"none";
+ document.getElementById("closeButton").style.display=i===0?"none":"inline-block";
  document.getElementById("details").scrollIntoView({behavior:"smooth"});
+ if(i===0 && remainingTasks.length===0 && history.length===0) resetGame(false);
 }
-function closeDetails(){
+
+function goHome(){
  document.getElementById("details").style.display="none";
+ document.getElementById("home").style.display="block";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function updateStats(){
+ document.getElementById("remaining").textContent=remainingTasks.length;
+ document.getElementById("completed").textContent=history.filter(x=>x.status==="Орындалды").length;
+ const list=document.getElementById("historyList");
+ list.innerHTML="";
+ if(history.length===0){
+  list.innerHTML="<li>Әзірге тапсырма таңдалған жоқ.</li>";
+ }else{
+  history.forEach(x=>{
+   const li=document.createElement("li");
+   li.textContent=x.task+" — "+x.status;
+   list.appendChild(li);
+  });
+ }
+}
+
+function spin(){
+ if(busy)return;
+ if(remainingTasks.length===0){
+  document.getElementById("taskType").textContent="ТАПСЫРМАЛАР АЯҚТАЛДЫ";
+  document.getElementById("taskText").textContent="Ойынды қайта бастауға болады!";
+  document.getElementById("spinButton").disabled=true;
+  return;
+ }
+ busy=true;
+ currentTask=null;
+ document.getElementById("spinButton").disabled=true;
+ document.getElementById("doneButton").disabled=true;
+ document.getElementById("skipButton").disabled=true;
+ const windowBox=document.getElementById("drumWindow");
+ windowBox.classList.add("spinning");
+ document.getElementById("taskType").textContent="БАРАБАН АЙНАЛЫП ЖАТЫР...";
+ let count=0;
+ const timer=setInterval(()=>{
+  const random=tasks[Math.floor(Math.random()*tasks.length)];
+  document.getElementById("taskText").textContent=random.t;
+  count++;
+  if(count>=18){
+   clearInterval(timer);
+   const index=Math.floor(Math.random()*remainingTasks.length);
+   currentTask=remainingTasks.splice(index,1)[0];
+   document.getElementById("taskText").textContent=currentTask.t;
+   document.getElementById("taskType").textContent=currentTask.p?"🎁 СЫЙЛЫҚ ТАПСЫРМАСЫ":"✦ СІЗГЕ ТҮСКЕН ТАПСЫРМА ✦";
+   document.getElementById("taskText").className=currentTask.p?"prize":"";
+   windowBox.classList.remove("spinning");
+   history.push({task:currentTask.t,status:"Таңдалды"});
+   busy=false;
+   document.getElementById("doneButton").disabled=false;
+   document.getElementById("skipButton").disabled=false;
+   document.getElementById("spinButton").disabled=true;
+   updateStats();
+  }
+ },110);
+}
+
+function markDone(){
+ if(!currentTask)return;
+ history[history.length-1].status="Орындалды";
+ currentTask=null;
+ document.getElementById("taskType").textContent="ЖАРАЙСЫЗ! 👏";
+ document.getElementById("taskText").textContent="Тапсырма орындалды! Келесі қонаққа кезек беріңіз.";
+ document.getElementById("taskText").className="";
+ document.getElementById("doneButton").disabled=true;
+ document.getElementById("skipButton").disabled=true;
+ document.getElementById("spinButton").disabled=remainingTasks.length===0;
+ updateStats();
+}
+
+function skipTask(){
+ if(!currentTask)return;
+ history[history.length-1].status="Өткізілді";
+ currentTask=null;
+ document.getElementById("taskType").textContent="КЕЛЕСІ ҚОНАҚҚА КЕЗЕК!";
+ document.getElementById("taskText").textContent="Жаңа тапсырма таңдауға болады.";
+ document.getElementById("taskText").className="";
+ document.getElementById("doneButton").disabled=true;
+ document.getElementById("skipButton").disabled=true;
+ document.getElementById("spinButton").disabled=remainingTasks.length===0;
+ updateStats();
+}
+
+function resetGame(showMessage=true){
+ remainingTasks=tasks.slice();
+ history=[];
+ currentTask=null;
+ busy=false;
+ document.getElementById("taskType").textContent="ДАЙЫНСЫЗ БА?";
+ document.getElementById("taskText").textContent="Барабанды айналдырыңыз!";
+ document.getElementById("taskText").className="";
+ document.getElementById("spinButton").disabled=false;
+ document.getElementById("doneButton").disabled=true;
+ document.getElementById("skipButton").disabled=true;
+ document.getElementById("drumWindow").classList.remove("spinning");
+ updateStats();
+ if(showMessage) alert("Ойын жаңадан басталды! 30 тапсырма дайын.");
 }
 </script>
 </body>
 </html>
-

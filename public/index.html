@@ -448,5 +448,361 @@ function resetGame(show=true){
 }
 resetGame(false);
 </script>
+<!-- 2-ОЙЫН: СЫЙЛЫҚ КІМГЕ БҰЙЫРАДЫ -->
+<section id="giftQuiz" class="game-section" style="
+display:none;
+padding:25px;
+background:#07152f;
+color:#fff;
+min-height:100vh;
+font-family:Arial,sans-serif;
+">
+  <div style="text-align:center">
+    <h1 style="color:#f5c75e;font-size:38px">
+      🎁 СЫЙЛЫҚ КІМГЕ БҰЙЫРАДЫ?
+    </h1>
+    <p style="color:#d9c38a;font-size:18px">
+      Біліміңді сына – сыйлықты жеңіп ал!
+    </p>
+  </div>
+
+  <div id="giftQuestionArea" style="
+  max-width:900px;
+  margin:35px auto;
+  text-align:center;
+  ">
+    <div id="giftNumber" style="color:#f5c75e;font-size:22px">
+      СҰРАҚ КҮТІЛУДЕ
+    </div>
+
+    <h2 id="giftQuestion" style="
+    font-size:30px;
+    margin:30px 0;
+    ">
+      Келесі сұрақты күтіңіз!
+    </h2>
+
+    <div id="giftAnswers" style="
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+    "></div>
+
+    <h2 id="giftMessage" style="
+    color:#f5c75e;
+    margin-top:30px;
+    "></h2>
+  </div>
+
+  <div style="
+  max-width:1000px;
+  margin:30px auto;
+  padding:20px;
+  border:1px solid #b58b36;
+  border-radius:15px;
+  background:#102448;
+  ">
+    <h2 style="color:#f5c75e;text-align:center">
+      🎛 DJ БАСҚАРУ ПАНЕЛІ
+    </h2>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+      <button onclick="giftNext()">🎲 Кездейсоқ сұрақ</button>
+      <button onclick="giftReveal()">✅ Дұрыс жауапты ашу</button>
+      <button onclick="giftNext()">➡️ Келесі сұрақ</button>
+      <button onclick="giftReset()">🔄 Ойынды жаңарту</button>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:15px">
+      <button onclick="giftHelp5050()">50/50</button>
+      <button onclick="giftAudience()">🙋 Зал көмегі</button>
+      <button onclick="giftHost()">🎤 Жүргізуші көмегі</button>
+    </div>
+
+    <p id="giftStatus" style="text-align:center;color:#f5c75e">
+      Ойын басталуға дайын.
+    </p>
+  </div>
+</section>
+
+<script>
+const giftQuestions = [
+{
+q:"«Атамекен» әнінің орындаушысы кім?",
+a:["Нұрғали Нүсіпжанов","Ескендір Хасанғалиев","Мейрамбек Беспаев","Қайрат Нұртас"],c:1
+},
+{
+q:"Қазақстанның тұңғыш ғарышкері кім?",
+a:["Талғат Мұсабаев","Айдын Айымбетов","Тоқтар Әубәкіров","Юрий Гагарин"],c:2
+},
+{
+q:"Қай айда 28 күн бар?",
+a:["Ақпанда","Қаңтарда","Наурызда","Барлық айда"],c:3
+},
+{
+q:"«Қыз Жібек» фильміндегі Төлегенді сомдаған актер кім?",
+a:["Нұрмұхан Жантөрин","Құман Тастанбеков","Асанәлі Әшімов","Ыдырыс Ноғайбаев"],c:1
+},
+{
+q:"Бір килограмм мақта ауыр ма, әлде бір килограмм темір ауыр ма?",
+a:["Мақта ауыр","Темір ауыр","Екеуі тең","Белгісіз"],c:2
+},
+{
+q:"«Көзімнің қарасы» әнінің авторы кім?",
+a:["Абай Құнанбайұлы","Шәкәрім Құдайбердіұлы","Біржан сал","Мұхтар Шаханов"],c:0
+},
+{
+q:"Қай құс жұмыртқаламайды?",
+a:["Бүркіт","Қарлығаш","Әтеш","Аққу"],c:2
+},
+{
+q:"Бір жұмыртқа 5 минутта піседі. 5 жұмыртқа бірге неше минутта піседі?",
+a:["5 минут","10 минут","15 минут","25 минут"],c:0
+},
+{
+q:"Екі әке мен екі бала балық аулауға барды. Үш балық ұстады. Әрқайсысына бір балықтан тиді. Бұл қалай?",
+a:["Бір балықты бөлісті","Олар үшеу ғана болды","Біреуі балық алмады","Төрт адам болды"],c:1
+},
+{
+q:"Электр пойызы шығысқа қарай жүріп барады. Жел батысқа соғып тұр. Пойыздың түтіні қай жаққа ұшады?",
+a:["Шығысқа","Батысқа","Солтүстікке","Түтін шықпайды"],c:3
+},
+{
+q:"Ағашта 10 торғай отыр еді. Аңшы біреуін атып алды. Ағашта неше торғай қалды?",
+a:["9","10","1","Бірде-біреуі қалмайды"],c:3
+},
+{
+q:"«Ақыл, қайрат, жүректі бірдей ұста...» деген өлең жолының жалғасы қандай?",
+a:["Сонда толық боласың елден бөлек","Білім іздеп көрерсің","Жақсы адам боласың","Арманға жетесің"],c:0
+},
+{
+q:"«Білімдіден шыққан сөз, талаптыға болсын кез» деген кімнің сөзі?",
+a:["Шәкәрім Құдайбердіұлы","Абай Құнанбайұлы","Ыбырай Алтынсарин","Ахмет Байтұрсынұлы"],c:1
+},
+{
+q:"«Көшпенділер» трилогиясын кім жазған?",
+a:["Мұхтар Әуезов","Әбдіжәміл Нұрпейісов","Ілияс Есенберлин","Сәкен Сейфуллин"],c:2
+},
+{
+q:"«Мен жастарға сенемін» өлеңін кім жазған?",
+a:["Сұлтанмахмұт Торайғыров","Мағжан Жұмабаев","Міржақып Дулатұлы","Сәкен Сейфуллин"],c:1
+}
+];
+
+for(let i=0;i<5;i++){
+ giftQuestions.push({
+  q:"Той иелері туралы сұрақ "+(i+1),
+  a:["","","",""],c:0,empty:true
+ });
+}
+
+let giftCurrent=-1;
+let giftUsed=[];
+let giftAttempts=0;
+let giftFinished=false;
+let giftHelpUsed={f:false,a:false,h:false};
+let giftHidden=[];
+let giftCollections={};
+
+try{
+ const saved=localStorage.getItem("erzhanGiftQuestions");
+ if(saved){
+  const parsed=JSON.parse(saved);
+  if(Array.isArray(parsed)&&parsed.length===20){
+   giftQuestions.splice(0,20,...parsed);
+  }
+ }
+}catch(e){}
+
+function giftSave(){
+ localStorage.setItem("erzhanGiftQuestions",JSON.stringify(giftQuestions));
+ document.getElementById("giftStatus").textContent="Өзгерістер сақталды!";
+}
+
+function giftRender(){
+ const q=giftQuestions[giftCurrent];
+ document.getElementById("giftNumber").textContent=
+ "СҰРАҚ №"+(giftCurrent+1)+" / 20";
+ document.getElementById("giftQuestion").textContent=q.q;
+ document.getElementById("giftMessage").textContent="";
+ const area=document.getElementById("giftAnswers");
+ area.innerHTML="";
+ q.a.forEach((answer,i)=>{
+  const b=document.createElement("button");
+  b.textContent=String.fromCharCode(65+i)+") "+(answer||"—");
+  b.style.cssText="padding:20px;background:#18345f;color:white;border:2px solid #c49b43;border-radius:12px;font-size:20px;font-weight:bold;";
+  b.id="giftAnswer"+i;
+  if(giftHidden.includes(i))b.style.display="none";
+  area.appendChild(b);
+ });
+ document.getElementById("giftStatus").textContent=
+ "Жауап беруші қонақты күтіңіз. Қалған мүмкіндік: 3";
+}
+
+function giftNext(){
+ const available=giftQuestions
+ .map((q,i)=>i)
+ .filter(i=>!giftUsed.includes(i)&&giftQuestions[i].q.trim()&&giftQuestions[i].a.every(x=>x.trim()));
+ if(!available.length){
+  document.getElementById("giftQuestion").textContent="Барлық сұрақ аяқталды!";
+  document.getElementById("giftAnswers").innerHTML="";
+  document.getElementById("giftNumber").textContent="ОЙЫН АЯҚТАЛДЫ";
+  return;
+ }
+ giftCurrent=available[Math.floor(Math.random()*available.length)];
+ giftAttempts=0;
+ giftFinished=false;
+ giftHidden=[];
+ giftRender();
+}
+
+function giftWrong(){
+ if(giftCurrent<0||giftFinished)return;
+ giftAttempts++;
+ if(giftAttempts>=3){
+  giftFinished=true;
+  document.getElementById("giftMessage").textContent=
+  "Үш мүмкіндік аяқталды! Дұрыс жауапты ашыңыз.";
+  document.getElementById("giftStatus").textContent="Бұл сұрақ жабылды.";
+ }else{
+  document.getElementById("giftMessage").textContent="Қате жауап! Келесі қонаққа мүмкіндік беріледі.";
+  document.getElementById("giftStatus").textContent=
+  "Қалған мүмкіндік: "+(3-giftAttempts);
+ }
+}
+
+function giftReveal(){
+ if(giftCurrent<0)return;
+ const q=giftQuestions[giftCurrent];
+ const b=document.getElementById("giftAnswer"+q.c);
+ if(b){
+  b.style.background="#16834a";
+  b.style.borderColor="#ffe28a";
+ }
+ document.getElementById("giftMessage").textContent=
+ "ДҰРЫС ЖАУАП: "+q.a[q.c];
+ giftFinished=true;
+ document.getElementById("giftStatus").textContent="Дұрыс жауап ашылды.";
+}
+
+function giftWin(){
+ if(giftCurrent<0||giftFinished)return;
+ giftFinished=true;
+ document.getElementById("giftMessage").textContent="🎉 ҚҰТТЫҚТАЙМЫЗ! СЫЙЛЫҚ ИЕСІ!";
+ document.getElementById("giftStatus").textContent="Сыйлық табысталды!";
+ giftUsed.push(giftCurrent);
+}
+
+function giftHelp5050(){
+ if(giftHelpUsed.f||giftCurrent<0||giftFinished)return;
+ giftHelpUsed.f=true;
+ const q=giftQuestions[giftCurrent];
+ giftHidden=[];
+ let wrong=q.a.map((x,i)=>i).filter(i=>i!==q.c);
+ wrong.sort(()=>Math.random()-.5);
+ giftHidden=wrong.slice(0,2);
+ giftRenderAnswers();
+ document.getElementById("giftStatus").textContent="50/50 көмегі қолданылды.";
+}
+
+function giftRenderAnswers(){
+ const q=giftQuestions[giftCurrent];
+ q.a.forEach((answer,i)=>{
+  const b=document.getElementById("giftAnswer"+i);
+  if(b)b.style.display=giftHidden.includes(i)?"none":"block";
+ });
+}
+
+function giftAudience(){
+ if(giftHelpUsed.a)return;
+ giftHelpUsed.a=true;
+ document.getElementById("giftStatus").textContent=
+ "Зал көмегі қолданылды! Қонақтар өз пікірін білдірсін.";
+}
+
+function giftHost(){
+ if(giftHelpUsed.h)return;
+ giftHelpUsed.h=true;
+ document.getElementById("giftStatus").textContent=
+ "Жүргізуші көмегі қолданылды! Жүргізуші ишара береді.";
+}
+
+function giftReset(){
+ giftUsed=[];
+ giftCurrent=-1;
+ giftAttempts=0;
+ giftFinished=false;
+ giftHelpUsed={f:false,a:false,h:false};
+ document.getElementById("giftNumber").textContent="СҰРАҚ КҮТІЛУДЕ";
+ document.getElementById("giftQuestion").textContent="Келесі сұрақты күтіңіз!";
+ document.getElementById("giftAnswers").innerHTML="";
+ document.getElementById("giftMessage").textContent="";
+ document.getElementById("giftStatus").textContent="Ойын жаңартылды.";
+}
+
+function giftEditor(){
+ let panel=document.getElementById("giftEditor");
+ if(panel){panel.remove();return;}
+ panel=document.createElement("div");
+ panel.id="giftEditor";
+ panel.style.cssText="max-width:950px;margin:25px auto;padding:20px;background:#102448;border:2px solid #c49b43;border-radius:15px;color:white;";
+ panel.innerHTML=`
+ <h2 style="color:#f5c75e">✏️ СҰРАҚТАРДЫ ӨҢДЕУ</h2>
+ <label>Сұрақ нөмірі</label>
+ <select id="geNumber" style="width:100%;padding:12px;margin:8px 0;color:#111">
+ ${giftQuestions.map((q,i)=>`<option value="${i}">${i+1}-сұрақ</option>`).join("")}
+ </select>
+ <label>Сұрақ мәтіні</label>
+ <textarea id="geQuestion" style="width:100%;height:65px;margin:8px 0"></textarea>
+ <div id="geAnswers"></div>
+ <label>Дұрыс жауап</label>
+ <select id="geCorrect" style="width:100%;padding:12px;margin:8px 0;color:#111">
+ <option value="0">A</option><option value="1">B</option>
+ <option value="2">C</option><option value="3">D</option>
+ </select>
+ <button id="geSave">💾 Сұрақты сақтау</button>
+ <button id="geExport">📥 Сұрақтар көшірмесін алу</button>
+ `;
+ document.getElementById("giftQuiz").appendChild(panel);
+ for(let i=0;i<4;i++){
+  panel.querySelector("#geAnswers").innerHTML+=
+  `<label>${String.fromCharCode(65+i)} жауабы</label>
+  <input id="geA${i}" style="width:100%;padding:10px;margin:5px 0">`;
+ }
+ function load(){
+  const q=giftQuestions[+document.getElementById("geNumber").value];
+  document.getElementById("geQuestion").value=q.q;
+  q.a.forEach((a,i)=>document.getElementById("geA"+i).value=a);
+  document.getElementById("geCorrect").value=q.c;
+ }
+ document.getElementById("geNumber").onchange=load;
+ document.getElementById("geSave").onclick=()=>{
+  const i=+document.getElementById("geNumber").value;
+  giftQuestions[i]={
+   q:document.getElementById("geQuestion").value,
+   a:[0,1,2,3].map(n=>document.getElementById("geA"+n).value),
+   c:+document.getElementById("geCorrect").value
+  };
+  giftSave();
+  alert("Сұрақ сақталды!");
+ };
+ document.getElementById("geExport").onclick=()=>{
+  const data=JSON.stringify(giftQuestions,null,2);
+  const blob=new Blob([data],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;a.download="erzhan-show-suraqtar.json";a.click();
+  URL.revokeObjectURL(url);
+ };
+ load();
+}
+
+document.querySelector("#giftQuiz > div:last-child").insertAdjacentHTML(
+ "beforeend",
+ '<button onclick="giftWrong()">❌ Қате жауап</button>'+
+ '<button onclick="giftWin()">🏆 Дұрыс жауап – сыйлық беру</button>'+
+ '<button onclick="giftEditor()">✏️ Сұрақтарды өңдеу</button>'
+);
+</script>
 </body>
 </html>

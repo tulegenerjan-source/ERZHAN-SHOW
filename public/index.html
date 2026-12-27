@@ -287,12 +287,22 @@ let remainingTasks=[],history=[],current=null,busy=false,soundOn=true;
 let audio=null,spinTimer=null;
 
 function choose(i){
+ if(i===1){
+  document.getElementById("home").style.display="none";
+  document.getElementById("details").style.display="none";
+  document.getElementById("giftQuiz").style.display="block";
+  window.scrollTo({top:0,behavior:"smooth"});
+  return;
+ }
+
+ document.getElementById("giftQuiz").style.display="none";
  document.getElementById("home").style.display="none";
  document.getElementById("details").style.display="block";
  document.getElementById("gameTitle").textContent=games[i][0];
  document.getElementById("wheelArea").style.display=i===0?"block":"none";
  document.getElementById("otherGame").style.display=i===0?"none":"block";
  document.getElementById("gameDescription").textContent=games[i][1];
+
  if(i===0 && history.length===0)resetGame(false);
  window.scrollTo({top:0,behavior:"smooth"});
 }

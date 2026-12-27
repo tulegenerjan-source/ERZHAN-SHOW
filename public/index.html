@@ -770,9 +770,16 @@ function giftMusicStart(){
 
 function giftMusicStop(){
  giftMusicOn=false;
+
  if(giftMusicTimer){
   clearInterval(giftMusicTimer);
   giftMusicTimer=null;
+ }
+
+ if(window.giftMusicAudio){
+  const ctx=window.giftMusicAudio;
+  const now=ctx.currentTime;
+  ctx.suspend();
  }
 }
 function giftWrongSound(){

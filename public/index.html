@@ -708,7 +708,57 @@ function giftCorrectSound(){
   setTimeout(()=>giftSound(f,0.35,"triangle"),i*150);
  });
 }
+let giftMusicTimer=null;
+let giftMusicOn=false;
+let giftMusicStep=0;
 
+function giftMusicStart(){
+ if(giftMusicOn)return;
+ giftMusicOn=true;
+ giftMusicStep=0;
+
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC)return;
+
+ if(!window.giftMusicAudio){
+  window.giftMusicAudio=new AC();
+ }
+ const ctx=window.giftMusicAudio;
+ if(ctx.state==="suspended")ctx.resume();
+
+ const melody=[110,146.83,164.81,146.83,123.47,146.83,185,164.81];
+
+ giftMusicTimer=setInterval(()=>{
+  if(!giftMusicOn)return;
+  const now=ctx.currentTime;
+  const osc=ctx.createOscillator();
+  const gain=ctx.createGain();
+
+  osc.type="triangle";
+  osc.frequency.setValueAtTime(
+   melody[giftMusicStep%melody.length],now
+  );
+
+  gain.gain.setValueAtTime(0.001,now);
+  gain.gain.linearRampToValueAtTime(0.045,now+0.08);
+  gain.gain.exponentialRampToValueAtTime(0.001,now+0.65);
+
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(now);
+  osc.stop(now+0.7);
+
+  giftMusicStep++;
+ },650);
+}
+
+function giftMusicStop(){
+ giftMusicOn=false;
+ if(giftMusicTimer){
+  clearInterval(giftMusicTimer);
+  giftMusicTimer=null;
+ }
+}
 function giftWrongSound(){
  giftSound(330,0.18,"square");
  setTimeout(()=>giftSound(220,0.35,"square"),180);

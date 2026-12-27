@@ -710,7 +710,8 @@ function giftCorrectSound(){
 }
 
 function giftWrongSound(){
- giftSound(180,0.5,"sawtooth");
+ giftSound(330,0.18,"square");
+ setTimeout(()=>giftSound(220,0.35,"square"),180);
 }
 function giftWrong(){
  if(giftCurrent<0||giftFinished)return;

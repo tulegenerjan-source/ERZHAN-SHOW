@@ -291,6 +291,9 @@ function choose(i){
   document.getElementById("home").style.display="none";
   document.getElementById("details").style.display="none";
   document.getElementById("giftQuiz").style.display="block";
+  if(giftCurrent===-1){
+ giftNext();
+}
   window.scrollTo({top:0,behavior:"smooth"});
   return;
  }

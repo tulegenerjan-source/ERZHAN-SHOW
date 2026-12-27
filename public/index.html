@@ -658,7 +658,7 @@ function giftRender(){
   giftFinished=true;
   giftUsed.push(giftCurrent);
  }else{
-  b.style.background="#a51d2d";
+ giftWrongSound(); b.style.background="#a51d2d";
   b.style.borderColor="#ff5b65";
   b.textContent="✗ "+String.fromCharCode(65+i)+") "+answer;
   giftWrong();

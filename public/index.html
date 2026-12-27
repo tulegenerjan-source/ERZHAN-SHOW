@@ -649,6 +649,7 @@ function giftRender(){
  if(giftFinished)return;
 
  if(i===giftQuestions[giftCurrent].c){
+  giftCorrectSound();
   b.style.background="#16803c";
   b.style.borderColor="#55ff88";
   b.textContent="✓ "+String.fromCharCode(65+i)+") "+answer;

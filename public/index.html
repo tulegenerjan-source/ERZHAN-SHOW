@@ -1,1 +1,190 @@
 
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ERZHAN SHOW — Қазақы ойындар алаңы</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:radial-gradient(ellipse at top,#193c59,#071522 70%);
+ color:#fff;
+ min-height:100vh;
+}
+header{
+ text-align:center;
+ padding:38px 15px 25px;
+ border-bottom:1px solid #b99348;
+}
+.logo{
+ color:#f5d58b;
+ font-size:clamp(34px,7vw,64px);
+ font-weight:900;
+ letter-spacing:4px;
+ text-shadow:0 0 22px #c99b45;
+}
+.ornament{color:#d9ae5b;font-size:25px;margin:8px}
+.subtitle{color:#e6d6b5;font-size:17px}
+main{max-width:1150px;margin:auto;padding:25px 18px}
+.welcome{text-align:center;margin:10px 0 30px}
+.welcome h2{color:#f5d58b;font-size:27px}
+.welcome p{color:#c9d6df;line-height:1.6}
+.games{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:17px;
+}
+.game{
+ background:linear-gradient(145deg,#183b55,#10283d);
+ border:1px solid #a98543;
+ border-radius:17px;
+ padding:23px 17px;
+ text-align:center;
+ min-height:190px;
+ cursor:pointer;
+ transition:.25s;
+}
+.game:hover{
+ transform:translateY(-5px);
+ box-shadow:0 8px 25px #0008;
+ border-color:#ffe09a;
+}
+.emoji{font-size:43px}
+.game h3{color:#f5d58b;font-size:19px;margin:12px 0 8px}
+.game p{color:#c8d5df;font-size:14px;line-height:1.5}
+button{
+ border:0;border-radius:30px;
+ padding:13px 25px;
+ background:linear-gradient(90deg,#b58a3e,#f1d18b);
+ color:#182536;font-size:16px;
+ font-weight:bold;cursor:pointer;
+}
+button:hover{filter:brightness(1.12)}
+#details{
+ display:none;
+ margin:25px auto;
+ padding:25px;
+ max-width:650px;
+ text-align:center;
+ border:1px solid #d5ad61;
+ border-radius:18px;
+ background:#102b41;
+}
+#details h2{color:#f5d58b}
+footer{
+ text-align:center;padding:25px 12px;
+ color:#aebdca;font-size:13px;
+ border-top:1px solid #725b36;
+ margin-top:35px;
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="ornament">✦ ❖ ✦</div>
+ <div class="logo">ERZHAN SHOW</div>
+ <div class="subtitle">Қазақы дәстүр • Заманауи көңіл көтеру</div>
+ <div class="ornament">❖ ✦ ❖</div>
+</header>
+
+<main>
+ <section class="welcome">
+  <h2>Қош келдіңіздер!</h2>
+  <p>Тойдың сәні — қызық ойын, шат күлкі, көтеріңкі көңіл!<br>
+  Өзіңізге ұнаған ойынды таңдап, мерекені бірге бастайық!</p>
+ </section>
+
+ <section class="games">
+
+  <div class="game" onclick="choose(0)">
+   <div class="emoji">🎡</div>
+   <h3>Сәттілік дөңгелегі</h3>
+   <p>Дөңгелекті айналдыр! Сені қандай тапсырма күтіп тұр?</p>
+  </div>
+
+  <div class="game" onclick="choose(1)">
+   <div class="emoji">🧠</div>
+   <h3>Кім тапқыр?</h3>
+   <p>Мақал-мәтел, жұмбақ, салт-дәстүр сұрақтарына жауап бер!</p>
+  </div>
+
+  <div class="game" onclick="choose(2)">
+   <div class="emoji">🎵</div>
+   <h3>Әнді жалғастыр</h3>
+   <p>Қазақ әндерін танып, әннің жалғасын тап!</p>
+  </div>
+
+  <div class="game" onclick="choose(3)">
+   <div class="emoji">😂</div>
+   <h3>Қызықты тапсырмалар</h3>
+   <p>Күлкілі әрі көңілді тапсырмаларды орында!</p>
+  </div>
+
+  <div class="game" onclick="choose(4)">
+   <div class="emoji">🏆</div>
+   <h3>Үстелдер сайысы</h3>
+   <p>Әр үстел өз өнерін көрсетіп, жеңіс үшін жарыссын!</p>
+  </div>
+
+  <div class="game" onclick="choose(5)">
+   <div class="emoji">👀</div>
+   <h3>Кім екенін тап!</h3>
+   <p>Қазақтың танымал тұлғаларын суреті мен сипаттамасынан таны!</p>
+  </div>
+
+  <div class="game" onclick="choose(6)">
+   <div class="emoji">🎁</div>
+   <h3>Сыйлықты тап</h3>
+   <p>Жұмбақ белгілер арқылы жасырылған сыйлықты тап!</p>
+  </div>
+
+  <div class="game" onclick="choose(7)">
+   <div class="emoji">🏎️</div>
+   <h3>Әнмен жарыс</h3>
+   <p>Бір телефон — бір үстел! Әніңді қаттырақ айтып, көлігіңді мәреге жеткіз!</p>
+  </div>
+
+ </section>
+
+ <section id="details">
+  <h2 id="gameTitle"></h2>
+  <p id="gameText"></p>
+  <p>Бұл ойынның жүргізуші режимі әзірленуде.</p>
+  <button onclick="closeDetails()">Жабу</button>
+ </section>
+
+</main>
+
+<footer>
+ ✦ ERZHAN SHOW © 2026 ✦
+ <br><br>Қазақы тойдың қызығы — бірге!
+</footer>
+
+<script>
+const games=[
+ ["🎡 Сәттілік дөңгелегі","Кездейсоқ тапсырмалар, тосын сыйлар мен қызықты сәттер!"],
+ ["🧠 Кім тапқыр?","Қазақтың мақал-мәтелдері, салт-дәстүрі мен тарихына қатысты сұрақтар."],
+ ["🎵 Әнді жалғастыр","Қазақ әндерін танып, музыкалық біліміңді сына!"],
+ ["😂 Қызықты тапсырмалар","Көңілді тапсырмаларды орындап, жұртты күлдір!"],
+ ["🏆 Үстелдер сайысы","Үстелдер арасында ән, мақал, жұмбақ сайысы."],
+ ["👀 Кім екенін тап!","Қазақтың белгілі тұлғаларын таны."],
+ ["🎁 Сыйлықты тап","Жасырылған сыйлықтың кімге бұйыратынын біл!"],
+ ["🏎️ Әнмен жарыс","Бір телефон арқылы үстелдер дауыспен жарысады."]
+];
+function choose(i){
+ document.getElementById("gameTitle").textContent=games[i][0];
+ document.getElementById("gameText").textContent=games[i][1];
+ document.getElementById("details").style.display="block";
+ document.getElementById("details").scrollIntoView({behavior:"smooth"});
+}
+function closeDetails(){
+ document.getElementById("details").style.display="none";
+}
+</script>
+</body>
+</html>
+

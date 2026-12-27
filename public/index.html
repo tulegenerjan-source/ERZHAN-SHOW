@@ -314,7 +314,9 @@ giftMusicStart();
  window.scrollTo({top:0,behavior:"smooth"});
 }
 function goHome(){
+ giftMusicStop();
  document.getElementById("details").style.display="none";
+ document.getElementById("giftQuiz").style.display="none";
  document.getElementById("home").style.display="block";
  window.scrollTo({top:0,behavior:"smooth"});
 }

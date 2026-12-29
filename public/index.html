@@ -170,13 +170,30 @@ footer{text-align:center;padding:25px;color:#b4c3d0;border-top:1px solid #765b32
   letter-spacing: 5px;
 }
 
+.song-title-box {
+  width: 95%;
+  max-width: 1500px;
+  min-height: 400px;
+  margin: 35px auto;
+  padding: 55px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
 #songTitle {
-  color: #ffdc82;
-  font-size: clamp(36px,6vw,76px);
-  font-weight: 900;
-  text-shadow: 0 0 15px #d99c36, 0 0 30px #a76b16;
-  margin: 25px 0;
-  animation: songGlow 2s infinite alternate;
+  color: #ffdf80;
+  font-size: clamp(65px, 11vw, 150px);
+  line-height: 1.12;
+  font-weight: 1000;
+  text-align: center;
+  text-shadow:
+    0 0 15px #ffc94d,
+    0 0 35px #e6a52b,
+    0 0 65px #b87916;
+  margin: 35px 0;
+  animation: songGlow 1.5s infinite alternate;
 }
 
 .song-decoration {

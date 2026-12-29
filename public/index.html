@@ -227,7 +227,20 @@ footer{text-align:center;padding:25px;color:#b4c3d0;border-top:1px solid #765b32
    <ol id="historyList"><li>Ойын басталған жоқ.</li></ol>
   </div>
  </div>
+<div id="songGame" style="display:none">
+  <h2>🎵 ӘНДІ ЖАЛҒАСТЫР</h2>
+  <h3 id="songTitle">Келесі әнді күтіңіз!</h3>
+  <p id="songArtist"></p>
 
+  <button onclick="songRandom()">🎲 КЕЗДЕЙСОҚ ӘН</button>
+  <button onclick="songPlay()">▶ ӘУЕНДІ ТЫҢДАУ</button>
+  <button onclick="songPause()">⏸ ТОҚТАТУ</button>
+  <button onclick="songWinner()">🏆 ЖЕҢІМПАЗ</button>
+  <button onclick="songNext()">➡ КЕЛЕСІ ӘН</button>
+  <button onclick="songReset()">🔄 ЖАҢА ОЙЫН</button>
+
+  <audio id="songAudio" controls></audio>
+</div>
  <div id="otherGame" style="display:none">
   <p id="gameDescription"></p>
   <p>Бұл ойын режимі келесі кезеңде іске қосылады.</p>

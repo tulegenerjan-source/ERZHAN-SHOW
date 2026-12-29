@@ -320,8 +320,8 @@ giftMusicStart();
  document.getElementById("details").style.display="block";
  document.getElementById("gameTitle").textContent=games[i][0];
  document.getElementById("wheelArea").style.display=i===0?"block":"none";
- document.getElementById("otherGame").style.display=i===0?"none":"block";
- document.getElementById("gameDescription").textContent=games[i][1];
+document.getElementById("otherGame").style.display=(i===0 || i===2)?"none":"block";
+document.getElementById("songGame").style.display=i===2?"block":"none"; document.getElementById("gameDescription").textContent=games[i][1];
 
  if(i===0 && history.length===0)resetGame(false);
  window.scrollTo({top:0,behavior:"smooth"});

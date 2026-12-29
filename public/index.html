@@ -478,7 +478,82 @@ function resetGame(show=true){
  update();
  if(show){initAudio();fanfare()}
 }
-resetGame(false);
+
+const songList = [
+"Дударай","Япурай","Гауһартас","Гүлдерайым",
+"Бипыл","Қамажай","Қараторғай","Балқадиша",
+
+"Атамекен","Көзімнің қарасы","Махаббат қызық мол жылдар",
+"Анашым","Әке туралы жыр","Жан досым","Сағындым сені",
+"Ақ бантик","Қызыл өрік","Бір бала","Асыл әжем",
+"Ғашықтар жыры","Отыздан асып барамын","Қайда",
+"Ауырмайды жүрек","Ақ Маржан","Қызыл гүлім-ай",
+
+"Қара жорға","Той жыры","Той бастар","Жар-жар",
+"Дастарқан","Құдалар","Аспанға қараймын","Балқия",
+"Қоңырат қыз","Шудың бойында","Ауыл тойы","Ауылым",
+"Ауылым — әнім","Достар","Қайран достар","Құдаша",
+"Ақ көгершін","Қыз ұзату","Құтты болсын тойларың",
+
+"Иіс","Aua Rai","Taspa","Aiga qarap","18-25"
+];
+
+let songRemaining = [];
+let songCurrent = "";
+
+function songRandom(){
+ if(songRemaining.length===0){
+  songRemaining=songList.slice();
+ }
+ const index=Math.floor(Math.random()*songRemaining.length);
+ songCurrent=songRemaining.splice(index,1)[0];
+
+ const audio=document.getElementById("songAudio");
+ audio.pause();
+ audio.removeAttribute("src");
+ audio.load();
+
+ document.getElementById("songTitle").textContent=songCurrent;
+ document.getElementById("songArtist").textContent=
+ "Ән таңдалды. Қатысушы әнді жалғастырсын!";
+}
+
+function songPlay(){
+ const audio=document.getElementById("songAudio");
+ if(!audio.src){
+  alert("Бұл әннің аудиожазбасы әлі қосылған жоқ.");
+  return;
+ }
+ audio.play();
+}
+
+function songPause(){
+ document.getElementById("songAudio").pause();
+}
+
+function songWinner(){
+ if(!songCurrent)return;
+ document.getElementById("songArtist").textContent=
+ "🏆 ЖЕҢІМПАЗ! Құттықтаймыз!";
+}
+
+function songNext(){
+ songPause();
+ songRandom();
+}
+
+function songReset(){
+ songPause();
+ songRemaining=[];
+ songCurrent="";
+ document.getElementById("songTitle").textContent=
+ "Келесі әнді күтіңіз!";
+ document.getElementById("songArtist").textContent=
+ "Ойын жаңадан басталды.";
+ document.getElementById("songAudio").removeAttribute("src");
+}
+
+ resetGame(false);
 </script>
 <!-- 2-ОЙЫН: СЫЙЛЫҚ КІМГЕ БҰЙЫРАДЫ -->
 <section id="giftQuiz" class="game-section" style="

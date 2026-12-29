@@ -150,6 +150,47 @@ footer{text-align:center;padding:25px;color:#b4c3d0;border-top:1px solid #765b32
  .controls button{width:100%}
 }
 </style>
+ 
+<style>
+.song-title-box {
+  margin: 30px auto;
+  padding: 35px 20px;
+  max-width: 1000px;
+  text-align: center;
+  background: linear-gradient(135deg,#101b38,#263d68,#101b38);
+  border: 3px solid #d9ad50;
+  border-radius: 25px;
+  box-shadow: 0 0 25px rgba(255,190,60,.35);
+}
+
+.song-label {
+  color: #f4d17b;
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 5px;
+}
+
+#songTitle {
+  color: #ffdc82;
+  font-size: clamp(36px,6vw,76px);
+  font-weight: 900;
+  text-shadow: 0 0 15px #d99c36, 0 0 30px #a76b16;
+  margin: 25px 0;
+  animation: songGlow 2s infinite alternate;
+}
+
+.song-decoration {
+  color: #f4d17b;
+  font-size: 25px;
+  letter-spacing: 15px;
+}
+
+@keyframes songGlow {
+  from { transform: scale(1); }
+  to { transform: scale(1.04); }
+}
+</style>
+
 </head>
 <body>
 

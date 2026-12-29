@@ -562,21 +562,39 @@ const songList = [
 let songRemaining = [];
 let songCurrent = "";
 
+
 function songRandom(){
  if(songRemaining.length===0){
   songRemaining=songList.slice();
  }
+
  const index=Math.floor(Math.random()*songRemaining.length);
  songCurrent=songRemaining.splice(index,1)[0];
 
  const audio=document.getElementById("songAudio");
  audio.pause();
- audio.removeAttribute("src");
- audio.load();
+ audio.currentTime=0;
 
  document.getElementById("songTitle").textContent=songCurrent;
  document.getElementById("songArtist").textContent=
- "Ән таңдалды. Қатысушы әнді жалғастырсын!";
+ "🎤 Әуенді тыңдаңыз және әнді жалғастырыңыз!";
+
+ // Әндердің аудио файлдары қосылғанда автоматты ойнатылады
+ const audioFile=songAudioFiles[songCurrent];
+
+ if(audioFile){
+  audio.src=audioFile;
+  audio.load();
+  audio.play().catch(()=>{
+   document.getElementById("songArtist").textContent=
+   "▶ Әуенді тыңдау үшін батырманы басыңыз.";
+  });
+ }else{
+  audio.removeAttribute("src");
+  audio.load();
+  document.getElementById("songArtist").textContent=
+  "🎵 Бұл әннің әуені әзірге қосылмаған.";
+ }
 }
 
 function songPlay(){
